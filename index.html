@@ -1,1 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZM2 Technologies — Independent automotive systems architecture consultancy specializing in resilient 5G/V2X telematics, progressive SDV zonal E/E migration, and connected-vehicle security across Europe and North America.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M8 4 H40 V16 C40 19.3 37.3 22 34 22 H8 Z' fill='%2300467F'/><path d='M8 26 H22 C31.9 26 40 34.1 40 44 H8 Z' fill='%230088CC'/></svg>">
+  <title>ZM2 Technologies | Automotive Systems Architecture &amp; 5G/V2X Telematics</title>
+  <style>
+    :root {
+      --navy: #0A2540;
+      --navy-deep: #06182B;
+      --navy-mark: #00467F;
+      --cyan: #0088CC;
+      --cyan-light: #38BDF8;
+      --cyan-tint: rgba(0, 136, 204, 0.08);
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --text-on-dark: #F1F5F9;
+      --text-on-dark-muted: #CBD5E1;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation (White bar so the exact ZM2 logo renders cleanly) */
+    .site-header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .brand-logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background-color: var(--navy);
+      color: var(--text-on-dark);
+      padding: 88px 0 96px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--cyan);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(0, 136, 204, 0.22) 0%, rgba(10, 37, 64, 0) 54%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-motif {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 540px;
+      height: 420px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan-light);
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background-color: rgba(0, 136, 204, 0.1);
+      border-radius: 2px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background-color: var(--cyan-light);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 500;
+      color: var(--cyan-light);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .hero-mission {
+      font-size: 1.05rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.72;
+      max-width: 680px;
+      border-left: 2px solid var(--cyan);
+      padding-left: 20px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-meta-item strong {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    /* Section Shared Styles */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+      max-width: 700px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Core Capabilities Grid */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .capability-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 3px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: border-top-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .capability-card:hover {
+      border-top-color: var(--cyan);
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.06);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cyan-tint);
+      border: 1px solid rgba(0, 136, 204, 0.2);
+      border-radius: 3px;
+      color: var(--cyan);
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .capability-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .capability-card > p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .spec-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .spec-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 2px;
+      background-color: var(--cyan);
+    }
+
+    /* Leadership & Credentials */
+    .leadership-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .founder-header {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .founder-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .founder-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      margin-top: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .founder-bio p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      margin-bottom: 16px;
+    }
+
+    .founder-bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .credentials-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .metric-badge {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 3px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      min-width: 82px;
+      flex-shrink: 0;
+    }
+
+    .metric-label strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .metric-label span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy-deep);
+      color: var(--text-on-dark-muted);
+      padding: 56px 0 36px;
+      border-top: 3px solid var(--cyan);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-logo-svg {
+      height: 36px;
+      width: auto;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--text-on-dark-muted);
+      max-width: 440px;
+      line-height: 1.65;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .contact-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-light);
+      min-width: 78px;
+      flex-shrink: 0;
+    }
+
+    .contact-list a {
+      color: #FFFFFF;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-list a:hover {
+      color: var(--cyan-light);
+      border-bottom-color: var(--cyan-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #94A3B8;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leadership-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-motif {
+        opacity: 0.12;
+        right: -120px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        height: 64px;
+      }
+
+      .brand-logo-svg {
+        height: 34px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 0.72rem;
+      }
+
+      .hero {
+        padding: 60px 0 68px;
+      }
+
+      .hero-mission {
+        padding-left: 14px;
+        font-size: 0.98rem;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .metric-badge {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="ZM2 Technologies Home">
+        <!-- Vector recreation of ZM2 Technologies logo (no external image file required) -->
+        <svg class="brand-logo-svg" viewBox="0 0 210 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZM2 Technologies">
+          <!-- ZM2 Wordmark -->
+          <text x="0" y="38" fill="#0A2540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="1">ZM2</text>
+          <!-- Two-tone geometric mark matching zm2_logo.jpg -->
+          <path d="M126 6 H156 V20 C156 23.3 153.3 26 150 26 H126 V6 Z" fill="#00467F"/>
+          <path d="M126 30 H138 C147.9 30 156 38.1 156 48 V48 H126 V30 Z" fill="#0088CC"/>
+          <!-- TECHNOLOGIES sub-label -->
+          <text x="2" y="59" fill="#0A2540" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="13.5" letter-spacing="4.6">TECHNOLOGIES</text>
+        </svg>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Subtle Abstract Zonal E/E & Signal Wave SVG Motif -->
+      <svg class="hero-motif" viewBox="0 0 540 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M40 210 C120 130, 220 290, 320 210 C400 146, 460 190, 520 150" stroke="#0088CC" stroke-width="1.5"/>
+        <path d="M40 245 C140 175, 240 315, 340 235 C420 175, 475 215, 520 185" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 6"/>
+        <path d="M120 70 H260 L300 110 H440" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.45"/>
+        <path d="M160 340 H290 L330 300 H470" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.45"/>
+        <line x1="260" y1="70" x2="260" y2="210" stroke="#0088CC" stroke-width="1" stroke-opacity="0.6"/>
+        <line x1="330" y1="210" x2="330" y2="300" stroke="#0088CC" stroke-width="1" stroke-opacity="0.6"/>
+        <circle cx="260" cy="70" r="4" fill="#38BDF8"/>
+        <circle cx="320" cy="210" r="6" fill="#0A2540" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="440" cy="110" r="4" fill="#0088CC"/>
+        <circle cx="330" cy="300" r="4" fill="#38BDF8"/>
+        <circle cx="160" cy="340" r="3.5" fill="#FFFFFF" fill-opacity="0.6"/>
+        <rect x="296" y="186" width="48" height="48" rx="2" stroke="#0088CC" stroke-width="1" stroke-opacity="0.5"/>
+      </svg>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">North America  &amp; Europe &middot; Automotive Systems Architecture</div>
+        <h1 id="hero-title">ZM2 Technologies</h1>
+        <p class="hero-tagline">Connected-Vehicle Architecture, 5G/V2X Telematics &amp; SDV Engineering</p>
+        <p class="hero-mission">
+          <p class="hero-mission">
+          ZM2 Technologies is an independent automotive systems architecture consultancy supporting North American and European OEM and Tier-1 programs. Established in Southeast Michigan through ZM2 Technologies LLC, and building on our European practice founded in 2024 (ZM2 Technologies SAS), we partner with automotive engineering teams to design resilient 5G/V2X connectivity, guide progressive transitions toward Software-Defined Vehicle (SDV) architectures, and navigate evolving regulatory and cybersecurity requirements.
+        </p>
+        </p>
+
+        <div class="hero-meta-strip">
+          <div class="hero-meta-item"><strong>FOOTPRINT:</strong>Michigan, USA &amp; France (Est. 2024)</div>
+          <div class="hero-meta-item"><strong>FOCUS:</strong>5G/V2X &middot; Autonomous Connectivity &middot; SDV Zonal E/E</div>
+          <div class="hero-meta-item"><strong>ENTITIES:</strong>ZM2 Technologies LLC (US) &middot; ZM2 Technologies SAS (EU)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Core Capabilities -->
+    <section id="capabilities" class="section" aria-labelledby="capabilities-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">01 // Strategic Focus</span>
+          <h2 id="capabilities-heading">Architecture &amp; Advisory for Next-Generation Vehicle Platforms</h2>
+          <p>
+            Partnering with automotive engineering leadership across Europe and North America to de-risk connectivity roadmaps, platform transitions, and regulatory compliance.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <!-- Capability 1 -->
+          <article class="capability-card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="20" r="1"/>
+                </svg>
+              </div>
+              <span class="card-num">01</span>
+            </div>
+            <h3>Resilient 5G/V2X &amp; Autonomous Connectivity</h3>
+            <p>
+              High-availability telematics and Smart Antenna architectures engineered to mitigate single-point-of-failure risk across connected and Level 4 (L4) autonomous platforms.
+            </p>
+            <ul class="spec-list">
+              <li>Multi-link 5G and 5.9 GHz V2X redundancy strategy</li>
+              <li>Safety-oriented connectivity partitioning (ISO 26262)</li>
+              <li>Smart Antenna integration &amp; NTN fallback roadmaps</li>
+            </ul>
+          </article>
+
+          <!-- Capability 2 -->
+          <article class="capability-card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="6" height="6" rx="1"/>
+                  <rect x="14" y="4" width="6" height="6" rx="1"/>
+                  <rect x="9" y="14" width="6" height="6" rx="1"/>
+                  <path d="M7 10v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2"/>
+                </svg>
+              </div>
+              <span class="card-num">02</span>
+            </div>
+            <h3>Progressive SDV &amp; Zonal E/E Evolution</h3>
+            <p>
+              Pragmatic migration frameworks that evolve established vehicle platforms toward Software-Defined Vehicle (SDV) architectures without disruptive overhauls.
+            </p>
+            <ul class="spec-list">
+              <li>Hybrid HPC and Zonal Control Unit (ZCU) integration</li>
+              <li>Decoupled telematics and vehicle compute lifecycles</li>
+              <li>Resilient Over-the-Air (OTA) platform architecture</li>
+            </ul>
+          </article>
+
+          <!-- Capability 3 -->
+          <article class="capability-card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="card-num">03</span>
+            </div>
+            <h3>Regulatory Readiness &amp; Connected Security</h3>
+            <p>
+              End-to-end connected-vehicle governance aligned with international cybersecurity standards and U.S. supply-chain security mandates.
+            </p>
+            <ul class="spec-list">
+              <li>15 CFR Part 791 hardware &amp; software separation strategy</li>
+              <li>Secure eSIM provisioning and key-isolation architecture</li>
+              <li>ISO/SAE 21434 trust boundaries &amp; supplier alignment</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Practice & Leadership -->
+    <section id="leadership" class="section section-alt" aria-labelledby="leadership-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02 // Practice &amp; Leadership</span>
+          <h2 id="leadership-heading">Principal-Led Delivery Model</h2>
+        </div>
+
+        <div class="leadership-layout">
+          <div class="founder-bio">
+            <div class="founder-header">
+              <div class="founder-name">Farhan H. Mirani, Ph.D.</div>
+              <div class="founder-title">Founder &amp; Principal Systems Architect</div>
+            </div>
+            <p>
+              ZM2 Technologies is led by Farhan H. Mirani, an automotive systems architect and wireless networking researcher with a background spanning academic research and production vehicle connectivity. He holds a Ph.D. in Computer Science and Networks from T&eacute;l&eacute;com ParisTech and completed postdoctoral research in Vehicular Ad-Hoc Networks (VANETs) and V2X communications at Sup&eacute;lec.
+            </p>
+            <p>
+              Prior to founding ZM2 Technologies in 2024, he led telematics device architecture, RF and antenna integration, eSIM / Remote SIM Provisioning (RSP) programs, and multi-carline industrial launches across European and North American vehicle platforms. Through ZM2 Technologies, he directs system-level 5G/V2X, autonomous connectivity, and progressive SDV architecture engagements across both continents.
+            </p>
+          </div>
+
+          <div class="credentials-stack" aria-label="Operating Model">
+            <div class="metric-badge" style="flex-direction: column; gap: 6px;">
+              <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan);">01 // Governance</span>
+              <div class="metric-label">
+                <strong>Principal-Led Architecture</strong>
+                <span>Direct architectural oversight on every engagement, ensuring senior technical continuity from initial concept through production readiness.</span>
+              </div>
+            </div>
+
+            <div class="metric-badge" style="flex-direction: column; gap: 6px;">
+              <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan);">02 // Capacity</span>
+              <div class="metric-label">
+                <strong>Flexible Engineering Bench</strong>
+                <span>Core systems architecture supported by a vetted network of specialized RF, embedded, and compliance engineering partners for scalable program execution.</span>
+              </div>
+            </div>
+
+            <div class="metric-badge" style="flex-direction: column; gap: 6px;">
+              <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan);">03 // Continuity</span>
+              <div class="metric-label">
+                <strong>Transatlantic Footprint</strong>
+                <span>Established European operations (ZM2 Technologies SAS, Est. 2024) paired with a U.S. operating entity (ZM2 Technologies LLC) supporting cross-Atlantic programs.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <!-- Inverted vector logo for dark footer -->
+          <svg class="footer-logo-svg" viewBox="0 0 210 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZM2 Technologies">
+            <text x="0" y="38" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="1">ZM2</text>
+            <path d="M126 6 H156 V20 C156 23.3 153.3 26 150 26 H126 V6 Z" fill="#0088CC"/>
+            <path d="M126 30 H138 C147.9 30 156 38.1 156 48 V48 H126 V30 Z" fill="#38BDF8"/>
+            <text x="2" y="59" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="13.5" letter-spacing="4.6">TECHNOLOGIES</text>
+          </svg>
+          <p class="footer-desc">
+            Independent automotive systems architecture consultancy supporting next-generation connectivity, 5G/V2X telematics, and Software-Defined Vehicle (SDV) programs across Europe and North America.
+          </p>
+        </div>
+
+        <ul class="contact-list" aria-label="Contact Information">
+          <li>
+            <span class="contact-key">Email</span>
+            <a href="mailto:contact@zm2tech.com">contact@zm2tech.com</a>
+          </li>
+          <li>
+            <span class="contact-key">U.S.</span>
+            <span>ZM2 Technologies LLC &middot; Michigan, USA</span>
+          </li>
+          <li>
+            <span class="contact-key">Europe</span>
+            <span>ZM2 Technologies SAS &middot; Paris Region, France</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZM2 Technologies. All rights reserved.</span>
+        <span>ZM2 Technologies LLC (USA) &middot; ZM2 Technologies SAS (France)</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
